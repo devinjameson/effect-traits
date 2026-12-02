@@ -11,7 +11,8 @@ requirement: Read the time through `Clock` (such as `Clock.currentTimeMillis`
   compute it in `update`, `init` or while building a Command's arguments.
 applicability: Code with no Effect context, such as a Schema default or a
   synchronous constructor, may use `SecureRandom`'s `*Unsafe` functions.
-purpose: `update` stays pure and replayable, and tests control time and
+purpose: >-
+  `update` stays pure and replayable, and tests control time and
   randomness with `TestClock` or a seeded service instead of waiting or
   guessing.
 ---
