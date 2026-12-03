@@ -8,7 +8,7 @@ requirement: When a component's file grows hard to take in, typically past about
   `Html.component`. `init.ts`, `commands.ts`, `update.ts`, `subscriptions.ts`
   and `view.ts` hold the pieces built with the definition's helpers, such as
   `Def.init` and `Def.update`, leaving out any role it lacks. A file named for
-  the component only assembles them: it calls `make` with those pieces and
+  the component only assembles them. It calls `make` with those pieces and
   provides its services, with no role written inline. Keep a small component in
   one file.
 purpose: A reader can open the one role they care about, and every split
