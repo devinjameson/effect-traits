@@ -1,10 +1,17 @@
 ---
 name: explain-surprises-not-statements
-subject: Explanatory comments in application implementations.
-requirement: Prefer a precise name or clearer structure to a comment narrating
-  ordinary code. Reserve explanatory NOTE comments for a fact the code cannot
-  convey, such as a browser quirk or a timing constraint. Section labels and
-  public API documentation are not narration.
-purpose: Comments preserve knowledge a careful reader could not recover by
-  reading the implementation.
+subject: Comments in application code, doc comments included.
+requirement: Keep a comment only when it points out genuinely surprising
+  behavior the code can't show, such as a platform or library quirk, a timing
+  or ordering constraint, a workaround and its reason, or an invariant that
+  isn't visible where it matters. Remove comments that narrate or restate the
+  code, label sections, or document ordinary behavior, doc comments included,
+  and prefer a precise name or clearer structure. Trim a kept comment to the
+  surprising fact.
+applicability: Tool directives such as lint and type-check suppressions,
+  `/// <reference>` lines and license headers aren't explanatory comments and
+  stay. Files copied unchanged from another project keep their comments.
+purpose: A comment should carry knowledge a careful reader couldn't recover
+  from the code. Narration and routine documentation go stale and bury the few
+  comments that matter.
 ---
