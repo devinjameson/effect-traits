@@ -10,7 +10,10 @@ requirement: Keep a comment only when it points out genuinely surprising
   surprising fact.
 applicability: Tool directives such as lint and type-check suppressions,
   `/// <reference>` lines and license headers aren't explanatory comments and
-  stay. Files copied unchanged from another project keep their comments.
+  stay. Files copied unchanged from another project keep their comments. A bare
+  reference to an outside source the code must follow, such as a specification
+  section, a requirement ID or the upstream code a port reproduces, stays,
+  trimmed to the reference; prose around it follows the requirement.
 purpose: A comment should carry knowledge a careful reader couldn't recover
   from the code. Narration and routine documentation go stale and bury the few
   comments that matter.
