@@ -8,7 +8,9 @@ requirement: Give each distinct reason for failure its own tagged error
   shared error type. Write the wording a person reads where the error is shown.
 applicability: A union type alias may name a module's related errors. Wrapping
   an external library's error is fine when callers handle it as one reason.
-  Defects for bugs need no tag.
+  Defects for bugs need no tag. When the wording shown is fixed from outside,
+  such as a protocol's error text or text a compatibility requirement freezes,
+  still tag the reason, and render the fixed text where the error is shown.
 purpose: Callers and tests match failures by tag, exhaustively, instead of
   parsing text, and the type says which failures are possible.
 ---
