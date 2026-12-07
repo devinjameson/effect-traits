@@ -5,14 +5,14 @@ requirement: When two or more effects run in order and a later one reads an
   earlier one's result, such as an `Effect.flatMap`, `Effect.andThen` or
   `Effect.tap` whose callback reads its argument, or an effect chosen by
   `Option.match` and then continued, write the sequence as `Effect.gen` or
-  `Effect.fn`, binding each result by name with `yield*`. Keep `pipe` for what
-  wraps the whole effect or a single call, such as `provideService`, `match` or
-  `catch` on its failure, `retry`, `timeout`, `withSpan` or `orDie`.
-applicability: A pipeline whose steps only transform one effect's value or
-  failure stays a pipe, such as `call.pipe(Effect.map(f), Effect.orDie)`. So
-  does a single `flatMap` into one more call with nothing after it. This rule
-  is about sequencing effects; `pipe-the-value-being-transformed` covers
-  transforming a value.
+  `Effect.fn`, binding each result by name with `yield*`. What wraps the whole
+  effect, such as `provideService`, `match` or `catch` on its failure,
+  `retry`, `timeout`, `withSpan` or `orDie`, stays outside the generator.
+applicability: Steps that only transform one effect's value or failure, such
+  as `Effect.map` then `Effect.orDie`, need no generator. Neither does a single
+  `flatMap` into one more call with nothing after it. This rule decides when a
+  sequence becomes a generator; `choose-pipes-by-step-count` decides how the
+  remaining calls are written.
 purpose: Named bindings read top to bottom in the order the steps run. A
   flatMap chain hides each intermediate value in a callback parameter and
   mixes the sequence with the plumbing that wraps it.
@@ -36,8 +36,9 @@ Effect.gen(function*() {
     onNone: () => MutationClient.newCommandId,
     onSome: Effect.succeed
   })
-  const verifyState = yield* client.verifyEmail(commandId, { token }).pipe(
-    Effect.match({ onSuccess: toVerified, onFailure: toRefused })
+  const verifyState = yield* Effect.match(
+    client.verifyEmail(commandId, { token }),
+    { onSuccess: toVerified, onFailure: toRefused }
   )
 
   return CompletedVerifyEmail({ verifyState })
