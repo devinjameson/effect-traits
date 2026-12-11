@@ -31,7 +31,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`choose-pipes-by-step-count`](.agents/traits/choose-pipes-by-step-count.md): One step is a direct call; two are a pipe unless the outer call takes nothing else; three or more are one pipe.
 - [`use-named-combinators`](.agents/traits/use-named-combinators.md): When a match, flatMap or ternary rebuilds a function Effect exports (`getSomes`, `toArray`, `getOrNull`, `fromResult`), call it.
 - [`give-each-step-one-job`](.agents/traits/give-each-step-one-job.md): A step filters, transforms or collects, never two at once: `filter` then `map`, not `[x]`/`[]` from a flatMap.
-- [`sequence-effects-with-gen`](.agents/traits/sequence-effects-with-gen.md): When effects run in order and later ones read earlier results, use `Effect.gen` or `Effect.fn`.
+- [`sequence-effects-with-gen`](.agents/traits/sequence-effects-with-gen.md): When steps run in order and later ones read earlier results, use `Effect.gen`, `Option.gen` or `Result.gen`, and bind each `yield*` before using it.
 - [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md): Use Effect's `Array` helpers instead of native length checks and loops.
 - [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md): Read time through `Clock` and randomness through `Random` or `SecureRandom`, never the globals.
 - [`tag-each-failure-reason`](.agents/traits/tag-each-failure-reason.md): Give each distinct failure its own tagged error carrying what a caller needs.

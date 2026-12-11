@@ -7,7 +7,12 @@ requirement: When two or more effects run in order and a later one reads an
   `Option.match` and then continued, write the sequence as `Effect.gen` or
   `Effect.fn`, binding each result by name with `yield*`. What wraps the whole
   effect, such as `provideService`, `match` or `catch` on its failure,
-  `retry`, `timeout`, `withSpan` or `orDie`, stays outside the generator.
+  `retry`, `timeout`, `withSpan` or `orDie`, stays outside the generator. The
+  same holds for `Option` and `Result`: when a flatMap's callback maps or
+  flatMaps again and reads the outer value, write it with `Option.gen` or
+  `Result.gen`. Run effects as statements: bind each `yield*` to a name before
+  the object, array or ternary that uses it, rather than yielding inside an
+  object literal, an argument list or a ternary's branch.
 applicability: Steps that only transform one effect's value or failure, such
   as `Effect.map` then `Effect.orDie`, need no generator. Neither does a single
   `flatMap` into one more call with nothing after it. This rule decides when a
@@ -43,4 +48,26 @@ Effect.gen(function*() {
 
   return CompletedVerifyEmail({ verifyState })
 }).pipe(Effect.provideService(SecureRandom.SecureRandom, random))
+
+// Option sequences, and yields bound before they're used
+// Avoid
+Option.getOrElse(
+  Option.flatMap(maybeShown, (shown) =>
+    Option.map(Array.findFirstIndex(slides, (s) => s.id === shown.slideId),
+      (index) => ({ index, click: shown.click }))),
+  () => fallback
+)
+return { members: Option.isSome(maybeOwner) ? yield* membersOf(…) : [], now: yield* Clock.currentTimeMillis }
+
+// Prefer
+const maybeOnScreen = Option.gen(function*() {
+  const shown = yield* maybeShown
+  const index = yield* Array.findFirstIndex(slides, (s) => s.id === shown.slideId)
+
+  return { index, click: shown.click }
+})
+const members = Option.isSome(maybeOwner) ? yield* membersOf(…) : []
+const now = yield* Clock.currentTimeMillis
+
+return { members, now }
 ```
