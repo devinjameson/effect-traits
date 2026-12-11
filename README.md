@@ -2,6 +2,69 @@
 
 Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Markdown file in `.agents/traits/` contains one approved coding preference. Adopt only the rules that fit your project.
 
+## The rules
+
+42 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+
+### Imports and modules
+
+- [`import-modules-as-namespaces`](.agents/traits/import-modules-as-namespaces.md): Import every project module as a namespace, so each call site names its module (`Assistant.WriteSlide`).
+- [`import-folders-through-barrels`](.agents/traits/import-folders-through-barrels.md): Give each folder others import from an `index.ts` of namespaces and one `#` alias; import through it from outside.
+- [`keep-effect-import-names`](.agents/traits/keep-effect-import-names.md): Keep Effect's names (`Array`, `Record`) unaliased, and qualify the native ones with `globalThis`.
+- [`give-each-job-its-own-module`](.agents/traits/give-each-job-its-own-module.md): Move logic that isn't a module's own job into a module named for that job; wiring modules only wire.
+- [`declare-each-list-once`](.agents/traits/declare-each-list-once.md): Declare each area's collection once and build larger ones by merging; never keep a second list.
+
+### Naming
+
+- [`name-options-by-purpose`](.agents/traits/name-options-by-purpose.md): Name options for what they're for from the caller's side, paired with their counterparts, in Effect's words.
+- [`name-composed-definitions`](.agents/traits/name-composed-definitions.md): Compose where a definition is declared, name the result, and have call sites use the name.
+- [`name-domain-decisions`](.agents/traits/name-domain-decisions.md): Give a nontrivial decision in a handler a domain name when it explains the handler better than the mechanics.
+- [`name-option-bindings-maybe`](.agents/traits/name-option-bindings-maybe.md): Name an `Option` binding `maybeX`.
+- [`name-parameters-with-an-object`](.agents/traits/name-parameters-with-an-object.md): Past a function's main subject, pass related parameters as one named-field object.
+- [`name-derived-model-values-next`](.agents/traits/name-derived-model-values-next.md): Name a computed replacement for a Model field `nextField`.
+- [`name-ui-messages-as-facts`](.agents/traits/name-ui-messages-as-facts.md): Name messages as verb-first, past-tense facts (`SubmittedSlideForm`, not `SaveDeck`).
+- [`name-test-harnesses-by-kind`](.agents/traits/name-test-harnesses-by-kind.md): Name a test's harness binding `story`, `scene` or `play` after its kind.
+- [`reserve-pascal-case-for-components`](.agents/traits/reserve-pascal-case-for-components.md): Use PascalCase only for components.
+
+### Effect code
+
+- [`choose-pipes-by-step-count`](.agents/traits/choose-pipes-by-step-count.md): One step is a direct call, two nest or name the middle value, three or more are one pipe.
+- [`sequence-effects-with-gen`](.agents/traits/sequence-effects-with-gen.md): When effects run in order and later ones read earlier results, use `Effect.gen` or `Effect.fn`.
+- [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md): Use Effect's `Array` helpers instead of native length checks and loops.
+- [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md): Read time through `Clock` and randomness through `Random` or `SecureRandom`, never the globals.
+- [`tag-each-failure-reason`](.agents/traits/tag-each-failure-reason.md): Give each distinct failure its own tagged error carrying what a caller needs.
+- [`represent-missing-lookups-explicitly`](.agents/traits/represent-missing-lookups-explicitly.md): Use `Option` for a value that may be absent, not `undefined` or `null`.
+- [`make-data-types-pipeable`](.agents/traits/make-data-types-pipeable.md): In a library, make public data types `Pipeable` and their refinements dual.
+- [`keep-predicates-pure`](.agents/traits/keep-predicates-pure.md): A predicate only computes from its arguments and what it closes over.
+
+### Types and unions
+
+- [`prefer-direct-types`](.agents/traits/prefer-direct-types.md): Use the named type or inference; compute a type only when nothing direct can express it.
+- [`derive-tagged-constructors`](.agents/traits/derive-tagged-constructors.md): Define a union's cases once and derive their constructors.
+- [`dispatch-unions-exhaustively`](.agents/traits/dispatch-unions-exhaustively.md): Dispatch on a union with an exhaustive match, never `switch`.
+- [`prefer-union-variant-guards`](.agents/traits/prefer-union-variant-guards.md): Use the union's guard instead of comparing `_tag`.
+- [`qualify-variant-constructors`](.agents/traits/qualify-variant-constructors.md): Call a variant's constructor through its union (`Message.SubmittedSlideForm`).
+- [`constrain-match-results-once`](.agents/traits/constrain-match-results-once.md): Constrain a match's result type once, at the match, and let the branches infer.
+- [`model-exclusive-phases-as-variants`](.agents/traits/model-exclusive-phases-as-variants.md): Model mutually exclusive phases as a Schema union with each phase's data on its variant.
+
+### Effect UI components
+
+- [`build-view-pieces-as-fragments`](.agents/traits/build-view-pieces-as-fragments.md): Build view pieces with `Def.fragment`, named in lowerCamelCase.
+- [`compose-views-by-visible-role`](.agents/traits/compose-views-by-visible-role.md): Extract a view's regions into functions named for what they show, so the parent reads as the screen.
+- [`split-large-components-by-role`](.agents/traits/split-large-components-by-role.md): Split a component into files by role once it grows past about 150 lines of non-view code.
+- [`evolve-model-fields`](.agents/traits/evolve-model-fields.md): Change Model fields with `$.evolve` or `evolve`.
+- [`use-null-for-a-model-without-state`](.agents/traits/use-null-for-a-model-without-state.md): Give a stateless component a `Schema.Null` Model.
+- [`render-optional-children-with-and`](.agents/traits/render-optional-children-with-and.md): Render an optional child with `condition && child`.
+- [`separate-update-handlers`](.agents/traits/separate-update-handlers.md): Put a blank line between `update` handlers.
+
+### Control flow, layout and comments
+
+- [`avoid-nested-ternaries`](.agents/traits/avoid-nested-ternaries.md): Don't nest one ternary inside another.
+- [`reserve-early-returns-for-guards`](.agents/traits/reserve-early-returns-for-guards.md): Use an early return only for a real guard or stop case.
+- [`space-control-flow-by-phase`](.agents/traits/space-control-flow-by-phase.md): Separate setup, reads, guards, writes and the return with blank lines.
+- [`separate-top-level-definitions`](.agents/traits/separate-top-level-definitions.md): Put a blank line between top-level definitions.
+- [`separate-yields-from-the-return`](.agents/traits/separate-yields-from-the-return.md): Put a blank line between the last `yield*` and the `return`.
+- [`explain-surprises-not-statements`](.agents/traits/explain-surprises-not-statements.md): Keep comments rare: only for what the code can't show.
 ## Using the rules in a project
 
 1. Choose a commit from this repository and the rules you want. To inspect a rule at that exact revision, use `git -C ~/Repos/effect-traits show <commit>:.agents/traits/<name>.md`.
