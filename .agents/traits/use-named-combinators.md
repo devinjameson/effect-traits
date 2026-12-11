@@ -2,7 +2,8 @@
 name: use-named-combinators
 subject: Code that transforms an Option, Result, array, record or AsyncResult,
   or converts one into another or into an Effect.
-requirement: When a match, flatMap, ternary or entries round trip reproduces a
+requirement: >-
+  When a match, flatMap, ternary or entries round trip reproduces a
   function Effect already exports, call that function. `Option.match` with
   `onNone: () => []` and `onSome: (a) => [f(a)]` is
   `pipe(…, Option.map(…), Option.toArray)`; with `onNone: () => null` or

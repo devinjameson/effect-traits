@@ -1,7 +1,8 @@
 ---
 name: sequence-effects-with-gen
 subject: TypeScript code that runs one Effect after another.
-requirement: When two or more effects run in order and a later one reads an
+requirement: >-
+  When two or more effects run in order and a later one reads an
   earlier one's result, such as an `Effect.flatMap`, `Effect.andThen` or
   `Effect.tap` whose callback reads its argument, or an effect chosen by
   `Option.match` and then continued, write the sequence as `Effect.gen` or
