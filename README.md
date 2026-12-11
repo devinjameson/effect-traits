@@ -67,6 +67,43 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`separate-top-level-definitions`](.agents/traits/separate-top-level-definitions.md): Put a blank line between top-level definitions.
 - [`separate-yields-from-the-return`](.agents/traits/separate-yields-from-the-return.md): Put a blank line between the last `yield*` and the `return`.
 - [`explain-surprises-not-statements`](.agents/traits/explain-surprises-not-statements.md): Keep comments rare: only for what the code can't show.
+## Linting the rules
+
+Some traits are mechanical enough for a linter to decide. [`oxlint/rules.json`](oxlint/rules.json) maps each of them to the rule that enforces it, with the rule's recommended severity and whether it covers all of the trait or part of it. A trait a linter covers in full can leave code review; for a partial one, review keeps what the rule's doc lists under **Left to review**.
+
+The rules come from three places, all run by [oxlint](https://oxc.rs/docs/guide/usage/linter) 1.96.0:
+
+- Two JS plugins in [`oxlint/`](oxlint/), one rule per trait and named exactly after it: `effect/<trait>` for Effect traits ([`oxlint/effect.ts`](oxlint/effect.ts)) and `effect-ui/<trait>` for Effect UI traits ([`oxlint/effect-ui.ts`](oxlint/effect-ui.ts)). Each rule has its doc (`<trait>.md`: what it reports, why, examples, exceptions) and its tests (`<trait>.test.ts`) beside it.
+- The Effect language service's type-aware rules (`effecttsgo/*`, from [`@effect/tsgo`](https://github.com/Effect-TS/tsgo) 0.76.2), run with `effect-tsgo oxlint --type-aware` and `oxlint-tsgolint`.
+- oxlint's built-in rules (`eslint/*`).
+
+| Trait | Rule | Severity | Covers | Checks |
+| --- | --- | --- | --- | --- |
+| [`avoid-nested-ternaries`](.agents/traits/avoid-nested-ternaries.md) | [`eslint/no-nested-ternary`](https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html) | `error` | all | A ternary inside another ternary. |
+| [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md) | [`eslint/no-restricted-properties`](https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-restricted-properties.html) | `error` | part | `Date.now`, `Math.random`, `crypto.randomUUID`, `crypto.getRandomValues` and `crypto.randomBytes`. |
+| [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md) | [`effecttsgo/global-date`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/global-date.md) | `error` | part | `new Date()` and `Date.now()` outside an Effect. |
+| [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md) | [`effecttsgo/global-date-in-effect`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/global-date-in-effect.md) | `error` | part | `new Date()` and `Date.now()` inside an Effect. |
+| [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md) | [`effecttsgo/global-random`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/global-random.md) | `error` | part | `Math.random()` outside an Effect. |
+| [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md) | [`effecttsgo/global-random-in-effect`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/global-random-in-effect.md) | `error` | part | `Math.random()` inside an Effect. |
+| [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md) | [`effecttsgo/crypto-random-uuid`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/crypto-random-uuid.md) | `error` | part | `crypto.randomUUID()` outside an Effect. |
+| [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md) | [`effecttsgo/crypto-random-uuid-in-effect`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/crypto-random-uuid-in-effect.md) | `error` | part | `crypto.randomUUID()` inside an Effect. |
+| [`sequence-effects-with-gen`](.agents/traits/sequence-effects-with-gen.md) | [`effecttsgo/yield-in-call-argument`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/yield-in-call-argument.md) | `error` | part | A `yield*` inside a call's argument list. |
+| [`choose-pipes-by-step-count`](.agents/traits/choose-pipes-by-step-count.md) | [`effecttsgo/missed-pipeable-opportunity`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/missed-pipeable-opportunity.md) | `warn` | part | Two or more nested calls that could be one pipe. It also counts constructors such as `Effect.sleep(...)` as steps, which the trait doesn't. |
+| [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md) | [`effecttsgo/prefer-effect-array`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/prefer-effect-array.md) | `warn` | part | Native array methods that Effect's `Array` module has. |
+| [`dispatch-unions-exhaustively`](.agents/traits/dispatch-unions-exhaustively.md) | [`effect/dispatch-unions-exhaustively`](oxlint/effect/dispatch-unions-exhaustively.md) | `error` | part | Every `switch` statement. |
+| [`keep-effect-import-names`](.agents/traits/keep-effect-import-names.md) | [`effect/keep-effect-import-names`](oxlint/effect/keep-effect-import-names.md) | `error` | part | Aliased imports of Effect modules named like a global, and unqualified uses of the native globals as values. |
+| [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md) | [`effect/prefer-effect-array-helpers`](oxlint/effect/prefer-effect-array-helpers.md) | `error` | part | Emptiness tests written with `.length`. |
+| [`separate-yields-from-the-return`](.agents/traits/separate-yields-from-the-return.md) | [`effect/separate-yields-from-the-return`](oxlint/effect/separate-yields-from-the-return.md) | `error` | all | A generator's `return` with no blank line after its last `yield*` statement. |
+| [`use-named-combinators`](.agents/traits/use-named-combinators.md) | [`effect/use-named-combinators`](oxlint/effect/use-named-combinators.md) | `warn` | part | `Option.match` that rebuilds `Option.toArray`, `getOrNull` or `getOrUndefined`; `Result.match` that rebuilds `Effect.fromResult`; `Object.fromEntries(Object.entries(…))`. |
+| [`name-test-harnesses-by-kind`](.agents/traits/name-test-harnesses-by-kind.md) | [`effect-ui/name-test-harnesses-by-kind`](oxlint/effect-ui/name-test-harnesses-by-kind.md) | `error` | all | A yielded Story, Scene or Play bound to a name that isn't `story`, `scene` or `play`, or doesn't end in its kind. |
+| [`render-optional-children-with-and`](.agents/traits/render-optional-children-with-and.md) | [`effect-ui/render-optional-children-with-and`](oxlint/effect-ui/render-optional-children-with-and.md) | `warn` | part | A ternary with one empty branch passed to `.children(...)` or returned from a view or fragment. |
+| [`separate-update-handlers`](.agents/traits/separate-update-handlers.md) | [`effect-ui/separate-update-handlers`](oxlint/effect-ui/separate-update-handlers.md) | `error` | part | `update` handlers with no blank line between them. |
+| [`use-null-for-a-model-without-state`](.agents/traits/use-null-for-a-model-without-state.md) | [`effect-ui/use-null-for-a-model-without-state`](oxlint/effect-ui/use-null-for-a-model-without-state.md) | `error` | all | `model: Schema.Struct({})`. |
+
+Traits not listed need judgment and stay with review.
+
+To use the rules in a project, copy `oxlint/` as the traits are copied (identical files, with the source commit recorded), load `effect.ts` and `effect-ui.ts` as `jsPlugins`, and enable each rule in `rules.json` at its severity, with its `options`. Effect's own oxlint plugin (`packages/tools/oxc` in Effect-TS/effect) is also named `effect`; load it under an alias such as `{ "name": "effect-oxc", "specifier": "…" }`. Run `pnpm install`, then `pnpm test` (the rule tests, and a check that `rules.json` maps every plugin rule to a trait that exists) and `pnpm check`.
+
 ## Using the rules in a project
 
 1. Choose a commit from this repository and the rules you want. To inspect a rule at that exact revision, use `git -C ~/Repos/effect-traits show <commit>:.agents/traits/<name>.md`.

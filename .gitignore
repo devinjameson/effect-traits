@@ -2,3 +2,4 @@
 .env.*
 traits.sqlite
 traits.sqlite-*
+node_modules
