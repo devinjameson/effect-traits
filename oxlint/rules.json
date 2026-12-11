@@ -111,7 +111,7 @@
       "trait": "keep-effect-import-names",
       "severity": "error",
       "covers": "part",
-      "checks": "Aliased imports of Effect modules named like a global, and unqualified uses of the native globals as values."
+      "checks": "Aliased imports of Effect modules named like a global, and an unqualified native global used as a value in a file that imports Effect's module of that name."
     },
     {
       "rule": "effect/prefer-effect-array-helpers",

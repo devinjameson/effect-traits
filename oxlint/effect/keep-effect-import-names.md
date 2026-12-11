@@ -5,29 +5,34 @@ Enforces the trait [`keep-effect-import-names`](../../.agents/traits/keep-effect
 ## What it reports
 
 - An import from `effect` or `effect/…` that renames a module whose name is also a JavaScript global or a TypeScript global type: `Array`, `BigInt`, `Boolean`, `Function`, `Iterable`, `Number`, `Record`, `RegExp`, `Request`, `String` and `Symbol`. Both forms count: `import { Array as Arr } from "effect"` and `import * as Arr from "effect/Array"`.
-- An unqualified use of the native `Array`, `BigInt`, `Boolean`, `Function`, `Number`, `RegExp`, `Request`, `String` or `Symbol` as a value, in a file where nothing declares that name: `Array.isArray(x)`, `String(n)`, `items.filter(Boolean)`, `new RegExp(…)`. Write `globalThis.Array.isArray(x)`.
+- An unqualified use of the native `Array`, `BigInt`, `Boolean`, `Function`, `Number`, `RegExp`, `Request`, `String` or `Symbol` as a value, in a file that imports Effect's module of that name: `String(n)` in a file with `import { String as Str } from "effect"`. Write `globalThis.String(n)`, and import the module as `String`.
 
 ## Why
 
-Each name has one meaning everywhere: `Array` is Effect's module, and `globalThis.Array` is the native constructor. A reader doesn't have to check a file's imports to know which one a line calls, and moving code between files never changes what it calls.
+In a file that uses Effect's module, each name has one meaning: `String` is Effect's module, and `globalThis.String` is the native function. Importing the module under another name so that the bare name stays native gives a reader two names for one module, and one name that means something else in the next file.
 
 ## Examples
 
 ```ts
 // Reported
-import { Array as Arr } from "effect"
+import { Array as Arr, String as Str } from "effect"
 if (Array.isArray(input)) { … }
 const label = String(count)
 
 // Allowed
-import { Array } from "effect"
+import { Array, String } from "effect"
 Array.head(items)
 globalThis.Array.isArray(input)
 const label = globalThis.String(count)
+
+// Allowed: this file doesn't import Effect's String or Number
+const label = String(count)
+const size = Number(input)
 ```
 
 ## Exceptions
 
+- In a file that doesn't import Effect's module of that name, the bare name is the native one, and the rule doesn't report it. The trait's wording asks for `globalThis` there too; the rule follows the narrower reading.
 - A local binding named like a global (`const String = …`, a parameter) is the binding's, not the global's.
 - Property names (`object.Array`, `{ Number: 1 }`) and imports from anywhere but Effect are not checked.
 

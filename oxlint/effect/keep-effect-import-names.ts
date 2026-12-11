@@ -65,41 +65,53 @@ const rule: CreateRule = {
       url: "https://github.com/devinjameson/effect-traits/blob/main/oxlint/effect/keep-effect-import-names.md"
     }
   },
-  create: (context) => ({
-    ImportDeclaration: (node) => {
-      const source = node.source.value
-      if (!isEffectModule(source)) return
-      for (const specifier of node.specifiers) {
-        if (specifier.type === "ImportSpecifier") {
-          const name = importedName(specifier)
-          if (sharedNames.has(name) && specifier.local.name !== name) {
-            context.report({
-              node: specifier,
-              message: `Import \`${name}\` from Effect as \`${name}\`, not \`${specifier.local.name}\` (keep-effect-import-names).`
-            })
-          }
-        } else if (specifier.type === "ImportNamespaceSpecifier") {
-          const name = moduleOf(source)
-          if (sharedNames.has(name) && specifier.local.name !== name) {
-            context.report({
-              node: specifier,
-              message: `Import "${source}" as \`${name}\`, not \`${specifier.local.name}\` (keep-effect-import-names).`
-            })
+  create: (context) => {
+    const importedFromEffect = new Set<string>()
+    return {
+      Program: (program) => {
+        for (const statement of program.body) {
+          if (statement.type !== "ImportDeclaration" || !isEffectModule(statement.source.value)) continue
+          for (const specifier of statement.specifiers) {
+            if (specifier.type === "ImportSpecifier") importedFromEffect.add(importedName(specifier))
+            else if (specifier.type === "ImportNamespaceSpecifier") importedFromEffect.add(moduleOf(statement.source.value))
           }
         }
+      },
+      ImportDeclaration: (node) => {
+        const source = node.source.value
+        if (!isEffectModule(source)) return
+        for (const specifier of node.specifiers) {
+          if (specifier.type === "ImportSpecifier") {
+            const name = importedName(specifier)
+            if (sharedNames.has(name) && specifier.local.name !== name) {
+              context.report({
+                node: specifier,
+                message: `Import \`${name}\` from Effect as \`${name}\`, not \`${specifier.local.name}\` (keep-effect-import-names).`
+              })
+            }
+          } else if (specifier.type === "ImportNamespaceSpecifier") {
+            const name = moduleOf(source)
+            if (sharedNames.has(name) && specifier.local.name !== name) {
+              context.report({
+                node: specifier,
+                message: `Import "${source}" as \`${name}\`, not \`${specifier.local.name}\` (keep-effect-import-names).`
+              })
+            }
+          }
+        }
+      },
+      Identifier: (node) => {
+        if (!importedFromEffect.has(node.name) || typeOnlyNames.has(node.name)) return
+        if (isInTypePosition(node) || isPropertyName(node)) return
+        if (node.parent?.type === "ImportSpecifier" || node.parent?.type === "ImportNamespaceSpecifier") return
+        if (isDeclaredInScope(context, node, node.name)) return
+        context.report({
+          node,
+          message: `This file imports Effect's \`${node.name}\`, so write the native one as \`globalThis.${node.name}\` (keep-effect-import-names).`
+        })
       }
-    },
-    Identifier: (node) => {
-      if (!sharedNames.has(node.name) || typeOnlyNames.has(node.name)) return
-      if (isInTypePosition(node) || isPropertyName(node)) return
-      if (node.parent?.type === "ImportSpecifier" || node.parent?.type === "ImportNamespaceSpecifier") return
-      if (isDeclaredInScope(context, node, node.name)) return
-      context.report({
-        node,
-        message: `Write the native \`${node.name}\` as \`globalThis.${node.name}\`, so \`${node.name}\` always means Effect's module (keep-effect-import-names).`
-      })
     }
-  })
+  }
 }
 
 export default rule
