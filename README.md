@@ -4,7 +4,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-42 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+44 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
@@ -28,7 +28,9 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ### Effect code
 
-- [`choose-pipes-by-step-count`](.agents/traits/choose-pipes-by-step-count.md): One step is a direct call, two nest or name the middle value, three or more are one pipe.
+- [`choose-pipes-by-step-count`](.agents/traits/choose-pipes-by-step-count.md): One step is a direct call; two are a pipe unless the outer call takes nothing else; three or more are one pipe.
+- [`use-named-combinators`](.agents/traits/use-named-combinators.md): When a match, flatMap or ternary rebuilds a function Effect exports (`getSomes`, `toArray`, `getOrNull`, `fromResult`), call it.
+- [`give-each-step-one-job`](.agents/traits/give-each-step-one-job.md): A step filters, transforms or collects, never two at once: `filter` then `map`, not `[x]`/`[]` from a flatMap.
 - [`sequence-effects-with-gen`](.agents/traits/sequence-effects-with-gen.md): When effects run in order and later ones read earlier results, use `Effect.gen` or `Effect.fn`.
 - [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md): Use Effect's `Array` helpers instead of native length checks and loops.
 - [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md): Read time through `Clock` and randomness through `Random` or `SecureRandom`, never the globals.
