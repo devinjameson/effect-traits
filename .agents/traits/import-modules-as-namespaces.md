@@ -1,22 +1,29 @@
 ---
 name: import-modules-as-namespaces
-subject: Imports of exports whose names only mean something next to their
-  module's name, such as `layer`, `make`, `layerNoDeps`, `fromArgument`,
-  `$match`, `routes` or `handler`.
-requirement: Import the module as a namespace named after it (`import * as
-  Database from "./Database.ts"`) and call through it
-  (`Database.fromArgument(arg)`). Don't import such exports by name or alias
-  them (`layer as nodeServerLayer`).
-applicability: Effect's barrel imports (`import { Effect, Layer } from
-  "effect"`) already import namespaces and comply. An export whose name says
-  what it is on its own (`decideEditDeck`, `canViewDeck`, `Accounts`) may be
-  imported by name, including a module's namesake type or service.
-purpose: "The call site keeps the context the module name carries:
-  `Database.fromArgument(arg)` says what is read; `fromArgument(arg)` doesn't."
+subject: Imports of a project module's exports.
+requirement: Import the module as a namespace named after it, through its
+  folder's barrel (`import { Assistant, Deck } from "#domain"`), and name every
+  export through it at the call site (`Assistant.WriteSlide`, `Deck.make`,
+  `Database.fromArgument`). Don't import a module's exports by name, and don't
+  alias them.
+applicability: A module whose only export is named after the module (a service
+  class `Accounts` in `Accounts.ts`, a component `DeckEditor`) is imported by
+  that name, so code reads `Accounts`, not `Accounts.Accounts`. Inside the
+  module's own folder, siblings import each other relatively, still as
+  namespaces. Effect's barrels (`import { Effect, Layer } from "effect"`)
+  already comply.
+purpose: "Every call site keeps the context its module carries:
+  `Assistant.WriteSlide` and `Database.fromArgument` say where they come from;
+  `WriteSlide` and `fromArgument` don't."
 ---
 ```diff
+- import { AddSlide, AskAssistant, WriteSlide } from "#domain/Assistant"
 - import { $match, type Database, fromArgument } from "./Database.ts"
-- const db = fromArgument(arg)
++ import { Assistant } from "#domain"
 + import * as Database from "./Database.ts"
-+ const db = Database.fromArgument(arg)
+
+- WriteSlide
+- fromArgument(arg)
++ Assistant.WriteSlide
++ Database.fromArgument(arg)
 ```
