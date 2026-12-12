@@ -192,6 +192,20 @@
         "**/e2e/**"
       ],
       "reason": "Playwright specs and their helpers drive a browser from Node; they aren't Effect code."
+    },
+    {
+      "rule": "effecttsgo/prefer-effect-array",
+      "files": [
+        "**/e2e/**"
+      ],
+      "reason": "Playwright specs and their helpers drive a browser from Node, and their page callbacks run in the browser, where Effect isn't loaded; they aren't Effect code."
+    },
+    {
+      "rule": "effect/prefer-effect-array-helpers",
+      "files": [
+        "**/e2e/**"
+      ],
+      "reason": "Playwright specs and their helpers drive a browser from Node, and their page callbacks run in the browser, where Effect isn't loaded; they aren't Effect code."
     }
   ]
 }
