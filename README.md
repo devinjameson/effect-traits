@@ -4,7 +4,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-45 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+46 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
@@ -35,6 +35,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md): Use Effect's `Array` helpers instead of native length checks and loops.
 - [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md): Read time through `Clock` and randomness through `Random` or `SecureRandom`, never the globals.
 - [`fake-effect-boundary-services`](.agents/traits/fake-effect-boundary-services.md): In tests, fake Effect's boundary service (`HttpClient`, `WebSocketConstructor`) and run your own services on it for real; never rebuild the far side.
+- [`test-effects-with-effect-vitest`](.agents/traits/test-effects-with-effect-vitest.md): Test Effect code with `@effect/vitest`'s `it.effect` and `assert`, never by running the Effect yourself in a plain `vitest` test.
 - [`tag-each-failure-reason`](.agents/traits/tag-each-failure-reason.md): Give each distinct failure its own tagged error carrying what a caller needs.
 - [`represent-missing-lookups-explicitly`](.agents/traits/represent-missing-lookups-explicitly.md): Use `Option` for a value that may be absent, not `undefined` or `null`.
 - [`make-data-types-pipeable`](.agents/traits/make-data-types-pipeable.md): In a library, make public data types `Pipeable` and their refinements dual.
