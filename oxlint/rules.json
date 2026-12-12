@@ -88,9 +88,10 @@
     {
       "rule": "effecttsgo/missed-pipeable-opportunity",
       "trait": "choose-pipes-by-step-count",
-      "severity": "warn",
+      "severity": "off",
       "covers": "part",
-      "checks": "Two or more nested calls that could be one pipe. It also counts constructors such as `Effect.sleep(...)` as steps, which the trait doesn't."
+      "checks": "Two or more nested calls that could be one pipe.",
+      "reason": "It counts constructors such as `Effect.sleep(...)` and single steps as pipe opportunities, so following it writes the one-step pipes the trait forbids."
     },
     {
       "rule": "effecttsgo/prefer-effect-array",

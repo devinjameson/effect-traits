@@ -8,9 +8,10 @@ interface Mapping {
   readonly rules: ReadonlyArray<{
     readonly rule: string
     readonly trait: string
-    readonly severity: "error" | "warn"
+    readonly severity: "error" | "warn" | "off"
     readonly covers: "all" | "part"
     readonly checks: string
+    readonly reason?: string
   }>
   readonly exempt: ReadonlyArray<{
     readonly rule: string
@@ -53,6 +54,14 @@ describe("rules.json", () => {
     for (const [name, plugin] of Object.entries(plugins)) {
       for (const rule of Object.keys(plugin.rules)) {
         assert.ok(fs.existsSync(new URL(`./${name}/${rule}.md`, import.meta.url)), `${name}/${rule}.md is missing`)
+      }
+    }
+  })
+
+  it("gives a reason for every rule it turns off", () => {
+    for (const { reason, rule, severity } of mapping.rules) {
+      if (severity === "off") {
+        assert.ok(reason !== undefined && reason.trim().length > 0, `${rule} is off without a reason`)
       }
     }
   })
