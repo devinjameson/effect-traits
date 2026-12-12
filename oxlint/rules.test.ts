@@ -12,6 +12,11 @@ interface Mapping {
     readonly covers: "all" | "part"
     readonly checks: string
   }>
+  readonly exempt: ReadonlyArray<{
+    readonly rule: string
+    readonly files: ReadonlyArray<string>
+    readonly reason: string
+  }>
 }
 
 const mapping: Mapping = JSON.parse(fs.readFileSync(new URL("./rules.json", import.meta.url), "utf8"))
@@ -49,6 +54,14 @@ describe("rules.json", () => {
       for (const rule of Object.keys(plugin.rules)) {
         assert.ok(fs.existsSync(new URL(`./${name}/${rule}.md`, import.meta.url)), `${name}/${rule}.md is missing`)
       }
+    }
+  })
+
+  it("exempts only mapped rules, each for named files with a reason", () => {
+    for (const { files, reason, rule } of mapping.exempt) {
+      assert.ok(mapping.rules.some((entry) => entry.rule === rule), `the exemption for ${rule} names a rule that isn't mapped`)
+      assert.ok(files.length > 0, `the exemption for ${rule} names no files`)
+      assert.ok(reason.trim().length > 0, `the exemption for ${rule} gives no reason`)
     }
   })
 })

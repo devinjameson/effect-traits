@@ -162,5 +162,35 @@
       "covers": "all",
       "checks": "`model: Schema.Struct({})`."
     }
+  ],
+  "exempt": [
+    {
+      "rule": "eslint/no-restricted-properties",
+      "files": [
+        "**/e2e/**"
+      ],
+      "reason": "Playwright specs and their helpers drive a browser from Node; they aren't Effect code."
+    },
+    {
+      "rule": "effecttsgo/global-date",
+      "files": [
+        "**/e2e/**"
+      ],
+      "reason": "Playwright specs and their helpers drive a browser from Node; they aren't Effect code."
+    },
+    {
+      "rule": "effecttsgo/global-random",
+      "files": [
+        "**/e2e/**"
+      ],
+      "reason": "Playwright specs and their helpers drive a browser from Node; they aren't Effect code."
+    },
+    {
+      "rule": "effecttsgo/crypto-random-uuid",
+      "files": [
+        "**/e2e/**"
+      ],
+      "reason": "Playwright specs and their helpers drive a browser from Node; they aren't Effect code."
+    }
   ]
 }
