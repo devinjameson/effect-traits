@@ -4,7 +4,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-46 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+47 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
@@ -25,6 +25,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`name-ui-messages-as-facts`](.agents/traits/name-ui-messages-as-facts.md): Name messages as verb-first, past-tense facts (`SubmittedSlideForm`, not `SaveDeck`).
 - [`name-test-harnesses-by-kind`](.agents/traits/name-test-harnesses-by-kind.md): Name a test's harness binding `story`, `scene` or `play` after its kind.
 - [`reserve-pascal-case-for-components`](.agents/traits/reserve-pascal-case-for-components.md): Use PascalCase only for components.
+- [`write-literal-values-in-pascal-case`](.agents/traits/write-literal-values-in-pascal-case.md): Write a string literal value the app defines in PascalCase, like a `_tag`; keep an outside token's own spelling.
 
 ### Effect code
 
