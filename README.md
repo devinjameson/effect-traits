@@ -4,11 +4,11 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-47 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+53 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
-- [`import-modules-as-namespaces`](.agents/traits/import-modules-as-namespaces.md): Import every project module as a namespace, so each call site names its module (`Assistant.WriteSlide`).
+- [`import-modules-as-namespaces`](.agents/traits/import-modules-as-namespaces.md): Import every project module as a namespace, so each call site names its module (`Assistant.WriteSlide`); never alias a module or a package's member.
 - [`import-folders-through-barrels`](.agents/traits/import-folders-through-barrels.md): Give each folder others import from an `index.ts` of namespaces and one `#` alias; import through it from outside.
 - [`keep-effect-import-names`](.agents/traits/keep-effect-import-names.md): Keep Effect's names (`Array`, `Record`) unaliased, and qualify the native ones with `globalThis`.
 - [`give-each-job-its-own-module`](.agents/traits/give-each-job-its-own-module.md): Move logic that isn't a module's own job into a module named for that job; wiring modules only wire.
@@ -37,10 +37,13 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`read-time-and-randomness-through-effect`](.agents/traits/read-time-and-randomness-through-effect.md): Read time through `Clock` and randomness through `Random` or `SecureRandom`, never the globals.
 - [`fake-effect-boundary-services`](.agents/traits/fake-effect-boundary-services.md): In tests, fake Effect's boundary service (`HttpClient`, `WebSocketConstructor`) and run your own services on it for real; never rebuild the far side.
 - [`test-effects-with-effect-vitest`](.agents/traits/test-effects-with-effect-vitest.md): Test Effect code with `@effect/vitest`'s `it.effect` and `assert`, never by running the Effect yourself in a plain `vitest` test.
+- [`test-each-behaviour-at-its-cheapest-depth`](.agents/traits/test-each-behaviour-at-its-cheapest-depth.md): Keep a test only if some change fails it while the closest cheaper test passes; no targets by count.
 - [`tag-each-failure-reason`](.agents/traits/tag-each-failure-reason.md): Give each distinct failure its own tagged error carrying what a caller needs.
+- [`match-failures-by-tag`](.agents/traits/match-failures-by-tag.md): Tell failures apart with `catchTag` or an exhaustive tag match, never an `instanceof` chain with a fallback.
 - [`represent-missing-lookups-explicitly`](.agents/traits/represent-missing-lookups-explicitly.md): Use `Option` for a value that may be absent, not `undefined` or `null`.
 - [`make-data-types-pipeable`](.agents/traits/make-data-types-pipeable.md): In a library, make public data types `Pipeable` and their refinements dual.
 - [`keep-predicates-pure`](.agents/traits/keep-predicates-pure.md): A predicate only computes from its arguments and what it closes over.
+- [`name-each-default-as-a-layer`](.agents/traits/name-each-default-as-a-layer.md): Make each host choice a named layer, including "none"; no hidden default and nothing chosen by omission.
 
 ### Types and unions
 
@@ -51,6 +54,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`qualify-variant-constructors`](.agents/traits/qualify-variant-constructors.md): Call a variant's constructor through its union (`Message.SubmittedSlideForm`).
 - [`constrain-match-results-once`](.agents/traits/constrain-match-results-once.md): Constrain a match's result type once, at the match, and let the branches infer.
 - [`model-exclusive-phases-as-variants`](.agents/traits/model-exclusive-phases-as-variants.md): Model mutually exclusive phases as a Schema union with each phase's data on its variant.
+- [`declare-the-stored-shape-first`](.agents/traits/declare-the-stored-shape-first.md): Declare the narrowest schema and build wider ones by adding to it, never by subtracting fields.
 
 ### Effect UI components
 
@@ -61,6 +65,8 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`use-null-for-a-model-without-state`](.agents/traits/use-null-for-a-model-without-state.md): Give a stateless component a `Schema.Null` Model.
 - [`render-optional-children-with-and`](.agents/traits/render-optional-children-with-and.md): Render an optional child with `condition && child`.
 - [`separate-update-handlers`](.agents/traits/separate-update-handlers.md): Put a blank line between `update` handlers.
+- [`carry-requirements-through-view-helpers`](.agents/traits/carry-requirements-through-view-helpers.md): Make a view helper generic in its content's requirements, never `View.Content<Message, any>`.
+- [`drop-command-results-nobody-reads`](.agents/traits/drop-command-results-nobody-reads.md): Run a command whose result nothing uses through `Command.asNoop`, with no message for it.
 
 ### Control flow, layout and comments
 
