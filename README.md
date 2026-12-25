@@ -4,7 +4,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-53 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+56 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
@@ -12,10 +12,12 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`import-folders-through-barrels`](.agents/traits/import-folders-through-barrels.md): Give each folder others import from an `index.ts` of namespaces and one `#` alias; import through it from outside.
 - [`keep-effect-import-names`](.agents/traits/keep-effect-import-names.md): Keep Effect's names (`Array`, `Record`) unaliased, and qualify the native ones with `globalThis`.
 - [`give-each-job-its-own-module`](.agents/traits/give-each-job-its-own-module.md): Move logic that isn't a module's own job into a module named for that job; wiring modules only wire.
+- [`share-domain-lookups`](.agents/traits/share-domain-lookups.md) — Share a repeated lookup in its domain module and let each view handle a missing result.
 - [`declare-each-list-once`](.agents/traits/declare-each-list-once.md): Declare each area's collection once and build larger ones by merging; never keep a second list.
 
 ### Naming
 
+- [`spell-out-application-names`](.agents/traits/spell-out-application-names.md) — Spell out names even in short callbacks and tests, such as `project` and `maybeRepository`.
 - [`name-options-by-purpose`](.agents/traits/name-options-by-purpose.md): Name options for what they're for from the caller's side, paired with their counterparts, in Effect's words.
 - [`name-composed-definitions`](.agents/traits/name-composed-definitions.md): Compose where a definition is declared, name the result, and have call sites use the name.
 - [`name-domain-decisions`](.agents/traits/name-domain-decisions.md): Give a nontrivial decision in a handler a domain name when it explains the handler better than the mechanics.
@@ -58,6 +60,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ### Effect UI components
 
+- [`match-query-results`](.agents/traits/match-query-results.md) — Match a query's states once. Combine queries with `AsyncResult.all` when the view needs their results together and handles their failures alike.
 - [`build-view-pieces-as-fragments`](.agents/traits/build-view-pieces-as-fragments.md): Build view pieces with `Def.fragment`, named in lowerCamelCase.
 - [`compose-views-by-visible-role`](.agents/traits/compose-views-by-visible-role.md): Extract a view's regions into functions named for what they show, so the parent reads as the screen.
 - [`split-large-components-by-role`](.agents/traits/split-large-components-by-role.md): Split a component into files by role once it grows past about 150 lines of non-view code.
@@ -103,6 +106,7 @@ The rules come from three places, all run by [oxlint](https://oxc.rs/docs/guide/
 | [`keep-effect-import-names`](.agents/traits/keep-effect-import-names.md) | [`effect/keep-effect-import-names`](oxlint/effect/keep-effect-import-names.md) | `error` | part | Aliased imports of Effect modules named like a global, and an unqualified native global used as a value in a file that imports Effect's module of that name. |
 | [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md) | [`effect/prefer-effect-array-helpers`](oxlint/effect/prefer-effect-array-helpers.md) | `error` | part | Emptiness tests written with `.length`. |
 | [`separate-yields-from-the-return`](.agents/traits/separate-yields-from-the-return.md) | [`effect/separate-yields-from-the-return`](oxlint/effect/separate-yields-from-the-return.md) | `error` | all | A generator's `return` with no blank line after its last `yield*` statement. |
+| [`spell-out-application-names`](.agents/traits/spell-out-application-names.md) | [`effect/spell-out-application-names`](oxlint/effect/spell-out-application-names.md) | `error` | part | Single-letter variables, parameters and catch bindings, except the parameter `h`. |
 | [`use-named-combinators`](.agents/traits/use-named-combinators.md) | [`effect/use-named-combinators`](oxlint/effect/use-named-combinators.md) | `warn` | part | `Option.match` that rebuilds `Option.toArray`, `getOrNull` or `getOrUndefined`; `Result.match` that rebuilds `Effect.fromResult`; `Object.fromEntries(Object.entries(…))`. |
 | [`name-test-harnesses-by-kind`](.agents/traits/name-test-harnesses-by-kind.md) | [`effect-ui/name-test-harnesses-by-kind`](oxlint/effect-ui/name-test-harnesses-by-kind.md) | `error` | all | A yielded Story, Scene or Play bound to a name that isn't `story`, `scene` or `play`, or doesn't end in its kind. |
 | [`render-optional-children-with-and`](.agents/traits/render-optional-children-with-and.md) | [`effect-ui/render-optional-children-with-and`](oxlint/effect-ui/render-optional-children-with-and.md) | `warn` | part | A ternary with one empty branch passed to `.children(...)` or returned from a view or fragment. |

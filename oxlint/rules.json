@@ -129,6 +129,13 @@
       "checks": "A generator's `return` with no blank line after its last `yield*` statement."
     },
     {
+      "rule": "effect/spell-out-application-names",
+      "trait": "spell-out-application-names",
+      "severity": "error",
+      "covers": "part",
+      "checks": "Single-letter variables, parameters and catch bindings, except the parameter `h`."
+    },
+    {
       "rule": "effect/use-named-combinators",
       "trait": "use-named-combinators",
       "severity": "warn",

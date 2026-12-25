@@ -37,7 +37,7 @@ export class RaceLink extends Context.Service<RaceLink, { /* … */ }>()("RaceLi
   )
 }
 
-const page = RacePageNoDeps.pipe(Component.provide(
+const page = RacePageWithoutServices.pipe(Component.provide(
   TellRoom.layer.pipe(
     Layer.provideMerge(RaceLink.layer),
     Layer.provide(Layer.succeed(Socket.WebSocketConstructor, fakeSocket))
