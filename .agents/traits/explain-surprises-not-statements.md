@@ -8,7 +8,8 @@ requirement: Keep comments rare. Keep a comment only when it points out
   narrate or restate the code, summarize functions or branches, label sections,
   leave inline issue or decision prose, or document ordinary behavior, doc
   comments included, and prefer a precise name or clearer structure. Trim a
-  kept comment to the surprising fact.
+  kept comment to the surprising fact. In plain language, say why the code
+  needs this step and what could go wrong without it.
 applicability: Tool directives such as lint and type-check suppressions,
   `/// <reference>` lines and license headers aren't explanatory comments and
   stay. Files copied unchanged from another project keep their comments. A bare
