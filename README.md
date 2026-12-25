@@ -4,7 +4,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-54 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+56 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
@@ -12,6 +12,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`import-folders-through-barrels`](.agents/traits/import-folders-through-barrels.md): Give each folder others import from an `index.ts` of namespaces and one `#` alias; import through it from outside.
 - [`keep-effect-import-names`](.agents/traits/keep-effect-import-names.md): Keep Effect's names (`Array`, `Record`) unaliased, and qualify the native ones with `globalThis`.
 - [`give-each-job-its-own-module`](.agents/traits/give-each-job-its-own-module.md): Move logic that isn't a module's own job into a module named for that job; wiring modules only wire.
+- [`share-domain-lookups`](.agents/traits/share-domain-lookups.md) — Share a repeated lookup in its domain module and let each view handle a missing result.
 - [`declare-each-list-once`](.agents/traits/declare-each-list-once.md): Declare each area's collection once and build larger ones by merging; never keep a second list.
 
 ### Naming
@@ -59,6 +60,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ### Effect UI components
 
+- [`match-query-results`](.agents/traits/match-query-results.md) — Match a query's states once. Combine queries with `AsyncResult.all` when the view needs their results together and handles their failures alike.
 - [`build-view-pieces-as-fragments`](.agents/traits/build-view-pieces-as-fragments.md): Build view pieces with `Def.fragment`, named in lowerCamelCase.
 - [`compose-views-by-visible-role`](.agents/traits/compose-views-by-visible-role.md): Extract a view's regions into functions named for what they show, so the parent reads as the screen.
 - [`split-large-components-by-role`](.agents/traits/split-large-components-by-role.md): Split a component into files by role once it grows past about 150 lines of non-view code.
