@@ -1,7 +1,8 @@
 ---
 name: import-modules-as-namespaces
 subject: Imports of a project module's exports.
-requirement: Import the module as a namespace named after it, through its
+requirement: >-
+  Import the module as a namespace named after it, through its
   folder's barrel (`import { Assistant, Deck } from "#domain"`), and name every
   export through it at the call site (`Assistant.WriteSlide`, `Deck.make`,
   `Database.fromArgument`). Don't import a module's exports by name, and don't
