@@ -4,6 +4,7 @@ import rule from "./use-named-combinators.ts"
 tester.run("use-named-combinators", rule, {
   valid: [
     `pipe(maybeQuota, Option.map((quota) => quota.name), Option.getOrNull)`,
+    `Option.match(upload.quota, { onNone: () => null, onSome: (quota) => quota.name })`,
     `Option.match(maybeDeck, { onNone: () => loading(), onSome: (deck) => show(deck) })`,
     `Option.match(maybeDeck, { onNone: () => [], onSome: (deck) => [deck, deck] })`,
     `Result.match(result, { onFailure: (e) => Effect.fail(e), onSuccess: (a) => Effect.log(a) })`,
@@ -19,11 +20,11 @@ tester.run("use-named-combinators", rule, {
       errors: [{ message: /`Option\.toArray`/ }]
     },
     {
-      code: `Option.match(upload.quota, { onNone: () => null, onSome: (quota) => quota.name })`,
+      code: `Option.match(upload.quota, { onNone: () => null, onSome: (quota) => quota })`,
       errors: [{ message: /`Option\.getOrNull`/ }]
     },
     {
-      code: `Option.match(upload.quota, { onNone: () => undefined, onSome: (quota) => quota.name })`,
+      code: `Option.match(upload.quota, { onNone: () => undefined, onSome: (quota) => quota })`,
       errors: [{ message: /`Option\.getOrUndefined`/ }]
     },
     {

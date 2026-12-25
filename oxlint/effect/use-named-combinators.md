@@ -7,7 +7,7 @@ Enforces part of the trait [`use-named-combinators`](../../.agents/traits/use-na
 The exact patterns the trait names:
 
 - `Option.match` with `onNone: () => []` and `onSome: (a) => [x]`. That is `Option.toArray`, after `Option.map` when `x` is computed.
-- `Option.match` with `onNone: () => null` or `() => undefined`. That is `Option.getOrNull` or `Option.getOrUndefined`, after `Option.map` when the value is computed.
+- `Option.match` with `onNone: () => null` or `() => undefined` and an identity `onSome`. That is `Option.getOrNull` or `Option.getOrUndefined`, after `Option.map` when the value is computed. A projection such as `onSome: (quota) => quota.name` may stay a match when its explicit branches are clearer.
 - `Result.match` with `onFailure: (e) => Effect.fail(…)` and `onSuccess: Effect.succeed` (or `(a) => Effect.succeed(a)`). That is `Effect.fromResult`, after `Result.mapError` when the failure changes.
 - `Object.fromEntries(Object.entries(…)…)`. That is a `Record` function: `Record.map`, `Record.filter`, `Record.remove`.
 
@@ -21,11 +21,12 @@ A named combinator is recognized at a glance. A hand-rolled one has to be read b
 
 ```ts
 // Reported
-Option.match(upload.quota, { onNone: () => null, onSome: (quota) => quota.name })
+Option.match(upload.quota, { onNone: () => null, onSome: (quota) => quota })
 Result.match(decoded, { onFailure: () => Effect.fail(new InvalidKey()), onSuccess: Effect.succeed })
 
 // Allowed
 pipe(upload.quota, Option.map((quota) => quota.name), Option.getOrNull)
+Option.match(upload.quota, { onNone: () => null, onSome: (quota) => quota.name })
 pipe(decoded, Result.mapError(() => new InvalidKey()), Effect.fromResult)
 ```
 

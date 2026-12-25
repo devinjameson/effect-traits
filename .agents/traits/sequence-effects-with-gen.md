@@ -1,6 +1,6 @@
 ---
 name: sequence-effects-with-gen
-subject: TypeScript code that runs one Effect after another.
+subject: TypeScript code that sequences dependent steps in Effect, Option or Result.
 requirement: >-
   When two or more effects run in order and a later one reads an
   earlier one's result, such as an `Effect.flatMap`, `Effect.andThen` or
@@ -58,7 +58,7 @@ Option.getOrElse(
       (index) => ({ index, click: shown.click }))),
   () => fallback
 )
-return { members: Option.isSome(maybeOwner) ? yield* membersOf(…) : [], now: yield* Clock.currentTimeMillis }
+return { members: Option.isSome(maybeOwner) ? yield* membersOf(maybeOwner.value) : [], now: yield* Clock.currentTimeMillis }
 
 // Prefer
 const maybeOnScreen = Option.gen(function*() {
@@ -67,7 +67,10 @@ const maybeOnScreen = Option.gen(function*() {
 
   return { index, click: shown.click }
 })
-const members = Option.isSome(maybeOwner) ? yield* membersOf(…) : []
+const members = yield* Option.match(maybeOwner, {
+  onNone: () => Effect.succeed([]),
+  onSome: membersOf
+})
 const now = yield* Clock.currentTimeMillis
 
 return { members, now }
