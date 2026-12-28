@@ -5,7 +5,8 @@ requirement: >-
   Name a local handle with the full service or query name in lower camel case.
   `SessionStore` is `sessionStore`, and `ListMessages` is `listMessages`.
   For a namespaced tag use the tag's own name, as in `fileSystem` for
-  `FileSystem.FileSystem`. Keep member names when destructuring, as in
+  `FileSystem.FileSystem`. For an Option, prefix the full name with `maybe`
+  as in `maybeGitHubApp`. Keep member names when destructuring, as in
   `const { get } = yield* SessionStore`.
 applicability: >-
   This applies wherever a service or query is yielded from context.
