@@ -1,27 +1,29 @@
 ---
 name: name-booleans-as-questions
-subject: Boolean variables, fields, parameters, predicates and type guards.
+subject: Application-owned boolean variables, fields, schema fields, parameters,
+  predicates and type guards, including `Schema.is` bindings.
 requirement: >-
-  When the application owns the name, phrase a boolean as a yes/no question
-  that describes the value (`isConnected`, `hasReply`, `canRetry`, `shouldSend`).
-  Use the same form for a predicate or type guard. Keep names dictated by an
-  external protocol, library, DOM or public API unchanged.
+  Name the positive case so the name reads as a yes/no question about its
+  subject. Start with a verb such as `is`, `has`, `can`, `should` or `did`,
+  or use a verb that describes what the subject does, such as `contains`,
+  `supports` or `startsTurn`. Use one name for the same fact across modules.
 applicability: >-
-  A boolean's name may describe a domain fact rather than its implementation.
-  Do not add a prefix to a name supplied by an external protocol or API, or to
-  a DOM-mirroring prop such as `disabled` or `checked`.
+  Keep names fixed by outside protocols, APIs and library options, and props
+  that forward a DOM or ARIA attribute unchanged, such as `disabled` or
+  `checked`. A local boolean read from one of these follows the rule.
+  Event callbacks keep `on…` and Option bindings keep `maybe…`.
 purpose: >-
-  A question-shaped name tells the reader that the value is true or false and
-  makes a condition read like the decision it answers.
+  A reader can tell whether a name denotes a value or a test of that value
+  and which branch a true result selects.
 ---
 
 ```diff
-- const connected = socket.readyState === WebSocket.OPEN
-+ const isConnected = socket.readyState === WebSocket.OPEN
+- const snapshot = Schema.is(Schema.Struct({
++ const isTaskSnapshot = Schema.is(Schema.Struct({
 
-- const hasTasks = tasks.length > 0
-+ const hasTasks = tasks.length > 0
+- let notified = false
++ let hasTaskNotification = false
 
-- const unreachable = (error: Error) => error.name === "Unreachable"
-+ const isUnreachable = (error: Error) => error.name === "Unreachable"
+- const turnStarted = Schema.is(Schema.Union([
++ const startsTurn = Schema.is(Schema.Union([
 ```
