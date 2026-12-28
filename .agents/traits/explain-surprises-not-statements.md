@@ -7,9 +7,10 @@ requirement: Keep comments rare. Keep a comment only when it points out
   or an invariant that isn't visible where it matters. Remove comments that
   narrate or restate the code, summarize functions or branches, label sections,
   leave inline issue or decision prose, or document ordinary behavior, doc
-  comments included, and prefer a precise name or clearer structure. Trim a
-  kept comment to the surprising fact. In plain language, say why the code
-  needs this step and what could go wrong without it.
+  comments included, and prefer a precise name or clearer structure. A kept
+  explanation states the constraint or quirk, why this step is needed and what
+  could break without it. Keep that explanation concise without requiring a
+  fixed sentence template.
 applicability: Tool directives such as lint and type-check suppressions,
   `/// <reference>` lines and license headers aren't explanatory comments and
   stay. Files copied unchanged from another project keep their comments. A bare
@@ -22,3 +23,13 @@ purpose: Rare comments stand out as real warnings carrying knowledge a careful
   reader couldn't recover from the code. Narration and routine documentation go
   stale and bury the few comments that matter.
 ---
+
+```diff
+- // Claude varies the task type by Monitor source.
+- // Treat unknown types as local.
++ // Claude varies the task type by Monitor source. Unknown types stay local so
++ // the Run waits for a Monitor it cannot classify instead of ending early.
+
+- /** The driver for a harness. */
+ export interface Driver {
+```

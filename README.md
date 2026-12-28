@@ -4,7 +4,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-56 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+58 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
@@ -19,6 +19,8 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 - [`spell-out-application-names`](.agents/traits/spell-out-application-names.md) — Spell out names even in short callbacks and tests, such as `project` and `maybeRepository`.
 - [`name-options-by-purpose`](.agents/traits/name-options-by-purpose.md): Name options for what they're for from the caller's side, paired with their counterparts, in Effect's words.
+- [`name-booleans-as-questions`](.agents/traits/name-booleans-as-questions.md): Name application-owned booleans and their predicates as yes/no questions.
+- [`name-handles-after-their-service`](.agents/traits/name-handles-after-their-service.md): Name service and query handles with their full lower-camel-case name.
 - [`name-composed-definitions`](.agents/traits/name-composed-definitions.md): Compose where a definition is declared, name the result, and have call sites use the name.
 - [`name-domain-decisions`](.agents/traits/name-domain-decisions.md): Give a nontrivial decision in a handler a domain name when it explains the handler better than the mechanics.
 - [`name-option-bindings-maybe`](.agents/traits/name-option-bindings-maybe.md): Name an `Option` binding `maybeX`.
