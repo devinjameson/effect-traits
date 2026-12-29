@@ -3,7 +3,7 @@ name: name-options-by-purpose
 subject: Option, field and argument names in a module's public API.
 requirement: Name an option for what it is for from the caller's side, not for
   how it works or how it is shown (`reads`, not `shows`; `onUnreachable` for a
-  callback, `unreachable` for a predicate). Pair a name with its counterpart
+  callback, `isUnreachable` for a predicate). Pair a name with its counterpart
   (`reads`/`changes`, `hold`/`follow`, `success`/`error`). Use Effect's name for
   the same concept (`pollInterval`, `idleTimeout`, `maxAttempts`), plain
   English rather than jargon or abbreviations, and one name for one concept

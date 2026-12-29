@@ -7,9 +7,11 @@ requirement: Keep comments rare. Keep a comment only when it points out
   or an invariant that isn't visible where it matters. Remove comments that
   narrate or restate the code, summarize functions or branches, label sections,
   leave inline issue or decision prose, or document ordinary behavior, doc
-  comments included, and prefer a precise name or clearer structure. Trim a
-  kept comment to the surprising fact. In plain language, say why the code
-  needs this step and what could go wrong without it.
+  comments included, and prefer a precise name or clearer structure. A kept
+  explanation states the constraint or quirk, why this step is needed and what
+  could break without it. On a declaration, explain the invariant callers rely
+  on and what fails if it is broken. Keep it concise in whatever form reads
+  best. Finish a comment that only states a fact or remove it.
 applicability: Tool directives such as lint and type-check suppressions,
   `/// <reference>` lines and license headers aren't explanatory comments and
   stay. Files copied unchanged from another project keep their comments. A bare
@@ -22,3 +24,13 @@ purpose: Rare comments stand out as real warnings carrying knowledge a careful
   reader couldn't recover from the code. Narration and routine documentation go
   stale and bury the few comments that matter.
 ---
+
+```diff
+- // Monitor types vary. Only remote agents outlive the Run.
++ // Claude varies the task type by Monitor source. Treat unknown types as local
++ // so the Run does not end while a Monitor is still running.
+  localTasks = Array.filter(frame.tasks, (task) => task.task_type !== "remote_agent")
+
+- /** A driver belongs to one Run, which may span several CLI turns. */
+  export interface Driver {
+```
