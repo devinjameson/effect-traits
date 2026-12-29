@@ -4,7 +4,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 
 ## The rules
 
-58 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
+62 rules, each in `.agents/traits/<name>.md` with its full requirement, scope, purpose and examples. A rule added or renamed in `.agents/traits/` gets its line here in the same commit.
 
 ### Imports and modules
 
@@ -20,6 +20,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`spell-out-application-names`](.agents/traits/spell-out-application-names.md) — Spell out names even in short callbacks and tests, such as `project` and `maybeRepository`.
 - [`name-options-by-purpose`](.agents/traits/name-options-by-purpose.md): Name options for what they're for from the caller's side, paired with their counterparts, in Effect's words.
 - [`name-booleans-as-questions`](.agents/traits/name-booleans-as-questions.md): Name application-owned booleans and their predicates as yes/no questions.
+- [`name-repository-lookups-by-result`](.agents/traits/name-repository-lookups-by-result.md) — Distinguish boolean questions, optional finds and required gets.
 - [`name-handles-after-their-service`](.agents/traits/name-handles-after-their-service.md): Name service and query handles with their full lower-camel-case name.
 - [`name-composed-definitions`](.agents/traits/name-composed-definitions.md): Compose where a definition is declared, name the result, and have call sites use the name.
 - [`name-domain-decisions`](.agents/traits/name-domain-decisions.md): Give a nontrivial decision in a handler a domain name when it explains the handler better than the mechanics.
@@ -28,6 +29,8 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`name-derived-model-values-next`](.agents/traits/name-derived-model-values-next.md): Name a computed replacement for a Model field `nextField`.
 - [`name-ui-messages-as-facts`](.agents/traits/name-ui-messages-as-facts.md): Name messages as verb-first, past-tense facts (`SubmittedSlideForm`, not `SaveDeck`).
 - [`name-test-harnesses-by-kind`](.agents/traits/name-test-harnesses-by-kind.md): Name a test's harness binding `story`, `scene` or `play` after its kind.
+- [`name-tests-for-behaviour`](.agents/traits/name-tests-for-behaviour.md) — Begin with a verb and describe the observable result and its condition.
+- [`name-test-files-by-harness`](.agents/traits/name-test-files-by-harness.md) — Use harness suffixes including `.e2e.test.ts` for real browser journeys.
 - [`reserve-pascal-case-for-components`](.agents/traits/reserve-pascal-case-for-components.md): Use PascalCase only for components.
 - [`write-literal-values-in-pascal-case`](.agents/traits/write-literal-values-in-pascal-case.md): Write a string literal value the app defines in PascalCase, like a `_tag`; keep an outside token's own spelling.
 
@@ -47,6 +50,7 @@ Reusable [Traits](https://traits.sh/) for Effect and Effect UI projects. Each Ma
 - [`represent-missing-lookups-explicitly`](.agents/traits/represent-missing-lookups-explicitly.md): Use `Option` for a value that may be absent, not `undefined` or `null`.
 - [`make-data-types-pipeable`](.agents/traits/make-data-types-pipeable.md): In a library, make public data types `Pipeable` and their refinements dual.
 - [`keep-predicates-pure`](.agents/traits/keep-predicates-pure.md): A predicate only computes from its arguments and what it closes over.
+- [`prefer-effect-predicates`](.agents/traits/prefer-effect-predicates.md) — Use matching Effect predicates for runtime type checks.
 - [`name-each-default-as-a-layer`](.agents/traits/name-each-default-as-a-layer.md): Make each host choice a named layer, including "none"; no hidden default and nothing chosen by omission.
 
 ### Types and unions
@@ -104,7 +108,7 @@ The rules come from three places, all run by [oxlint](https://oxc.rs/docs/guide/
 | [`sequence-effects-with-gen`](.agents/traits/sequence-effects-with-gen.md) | [`effecttsgo/yield-in-call-argument`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/yield-in-call-argument.md) | `error` | part | A `yield*` inside a call's argument list. |
 | [`choose-pipes-by-step-count`](.agents/traits/choose-pipes-by-step-count.md) | [`effecttsgo/missed-pipeable-opportunity`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/missed-pipeable-opportunity.md) | `off` | part | Two or more nested calls that could be one pipe. Off: it counts constructors such as `Effect.sleep(...)` and single steps as pipe opportunities, so following it writes the one-step pipes the trait forbids. |
 | [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md) | [`effecttsgo/prefer-effect-array`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/prefer-effect-array.md) | `warn` | part | Native array methods that Effect's `Array` module has. |
-| [`dispatch-unions-exhaustively`](.agents/traits/dispatch-unions-exhaustively.md) | [`effect/dispatch-unions-exhaustively`](oxlint/effect/dispatch-unions-exhaustively.md) | `error` | part | Every `switch` statement. |
+| [`dispatch-unions-exhaustively`](.agents/traits/dispatch-unions-exhaustively.md) | [`effect/dispatch-unions-exhaustively`](oxlint/effect/dispatch-unions-exhaustively.md) | `error` | part | Every `switch` and direct `_tag` comparisons in ternaries and `if/else` dispatch. |
 | [`keep-effect-import-names`](.agents/traits/keep-effect-import-names.md) | [`effect/keep-effect-import-names`](oxlint/effect/keep-effect-import-names.md) | `error` | part | Aliased imports of Effect modules named like a global, and an unqualified native global used as a value in a file that imports Effect's module of that name. |
 | [`prefer-effect-array-helpers`](.agents/traits/prefer-effect-array-helpers.md) | [`effect/prefer-effect-array-helpers`](oxlint/effect/prefer-effect-array-helpers.md) | `error` | part | Emptiness tests written with `.length`. |
 | [`separate-yields-from-the-return`](.agents/traits/separate-yields-from-the-return.md) | [`effect/separate-yields-from-the-return`](oxlint/effect/separate-yields-from-the-return.md) | `error` | all | A generator's `return` with no blank line after its last `yield*` statement. |
