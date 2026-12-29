@@ -4,7 +4,7 @@ Enforces part of the trait [`dispatch-unions-exhaustively`](../../.agents/traits
 
 ## What it reports
 
-Every `switch` statement.
+Every `switch` and direct `_tag` comparisons in ternaries and `if/else` dispatch.
 
 ## Why
 
@@ -14,6 +14,8 @@ A `switch` doesn't say whether it covers every case. Adding a variant to a union
 
 ```ts
 // Reported
+result._tag === "Succeeded" ? close() : retry(result)
+if (shape._tag === "Circle") { drawCircle(shape) } else { drawOther(shape) }
 switch (shape._tag) {
   case "Circle":
     return area(shape.radius)
@@ -22,6 +24,7 @@ switch (shape._tag) {
 }
 
 // Allowed
+Match.value(result).pipe(Match.tag("Succeeded", close), Match.orElse(retry))
 Shape.$match(shape, {
   Circle: ({ radius }) => area(radius),
   Square: () => 0
@@ -32,8 +35,8 @@ if (shape._tag === "Circle") { draw(shape) }
 
 ## Exceptions
 
-None in the rule. An open set the application doesn't own, such as a parser's node types, is still written as a match that handles the cases it needs and names its fallback (`Match.orElse`), not as a `switch`.
+A standalone `if` can guard a precondition. A comparison must use `===` or `!==` between a direct `._tag` and a string literal. A chain of these checks gets one report. An open set the application doesn't own, such as a parser's node types, is still written as a match that handles the cases it needs and names its fallback (`Match.orElse`), not as a `switch`.
 
 ## Left to review
 
-Whether a match is exhaustive where it should be, and whether a partial match names its fallback. The rule only finds `switch`.
+Whether a match is exhaustive where it should be, and whether a partial match names its fallback. Review compound conditions, guard function calls, computed properties and implicit alternatives after a return.

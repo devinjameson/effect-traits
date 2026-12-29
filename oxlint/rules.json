@@ -105,7 +105,7 @@
       "trait": "dispatch-unions-exhaustively",
       "severity": "error",
       "covers": "part",
-      "checks": "Every `switch` statement."
+      "checks": "Every `switch` and direct `_tag` comparisons in ternaries and `if/else` dispatch."
     },
     {
       "rule": "effect/keep-effect-import-names",
